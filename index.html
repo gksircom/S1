@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>गणित गुरु v2 | Ultimate Ed.</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Eczar:wght@400;600;800&family=Playpen+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="app.css">
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</head>
+<body>
+  <div id="backdrop">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  </div>
+
+  <div id="app">
+    <!-- Screen: User Onboarding -->
+    <section id="screen-onboarding" class="screen active">
+      <div class="full-centered">
+        <div class="glass-hero">
+          <div class="logo-area">
+            <div class="logo-ring">🎓</div>
+            <h1 class="font-eczar">गणित गुरु</h1>
+            <p class="tagline">Yudhabhyas IAS Academy</p>
+          </div>
+          
+          <div class="input-block">
+            <label>महारथी का नाम</label>
+            <input type="text" id="p-name" placeholder="अपना नाम लिखें..." maxlength="15">
+          </div>
+
+          <button class="btn-3d btn-primary" onclick="Logic.saveUser()">
+            चलो शुरू करें! 🚀
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen: Dashboard -->
+    <section id="screen-dashboard" class="screen">
+      <header class="dashboard-header">
+        <div class="user-pill">
+          <div class="avatar" id="d-avatar">?</div>
+          <div class="user-greeting">
+            <span style="font-size:0.7rem; font-weight:800; color:var(--text-muted)">नमस्ते,</span>
+            <span class="name font-eczar" id="d-name">User</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="action-circle" onclick="UI.showScreen('screen-analytics')">📊</button>
+          <button class="action-circle" onclick="UI.showScreen('screen-mistakes')">📖</button>
+          <button class="action-circle" style="border:2px solid var(--gold); color:var(--gold)" onclick="Logic.generateCertificate()">🎓</button>
+        </div>
+      </header>
+
+      <div class="scroll-v">
+        <div class="hero-banner">
+          <div class="banner-text">
+            <h2>अगला लेवल अनलॉक करें 🔐</h2>
+            <p>10/10 होने पर ही आगे बढ़ेंगे!</p>
+          </div>
+          <div class="banner-medal">🏆</div>
+        </div>
+
+        <div class="play-time-banner" style="margin: 0 16px 20px; padding: 12px; background: rgba(0,0,0,0.05); border-radius: 12px; text-align: center; font-size: 0.85rem; font-weight: 800;">
+          आज का अभ्यास समय: <span id="session-time-text">0m 0s</span>
+        </div>
+
+        <div class="mission-list">
+          <div class="mission-card card-pahada" onclick="Logic.selectGame('pahada')">
+            <div class="m-icon">✖️</div>
+            <div class="m-info">
+              <h3 style="font-weight:800; font-size:1.1rem">पहाड़े (Tables)</h3>
+              <div style="margin-top:5px; font-weight:800; font-size:0.75rem; color:var(--gold); background:rgba(0,0,0,0.04); padding:2px 10px; border-radius:10px; display:inline-block">Level <span id="p-lvl-pahada">1</span></div>
+            </div>
+          </div>
+          <div class="mission-card card-varg" onclick="Logic.selectGame('varg')">
+            <div class="m-icon" style="background:var(--green)">²</div>
+            <div class="m-info">
+              <h3 style="font-weight:800; font-size:1.1rem">वर्ग (Squares)</h3>
+              <div style="margin-top:5px; font-weight:800; font-size:0.75rem; color:var(--gold); background:rgba(0,0,0,0.04); padding:2px 10px; border-radius:10px; display:inline-block">Level <span id="p-lvl-varg">1</span></div>
+            </div>
+          </div>
+          <div class="mission-card card-roots" onclick="Logic.selectGame('vargmool')">
+            <div class="m-icon" style="background:var(--gold)">√</div>
+            <div class="m-info">
+              <h3 style="font-weight:800; font-size:1.1rem">वर्गमूल (Roots)</h3>
+              <div style="margin-top:5px; font-weight:800; font-size:0.75rem; color:var(--gold); background:rgba(0,0,0,0.04); padding:2px 10px; border-radius:10px; display:inline-block">Level <span id="p-lvl-vargmool">1</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Other Screens Placeholder for Engine -->
+    <section id="screen-game" class="screen"></section>
+    <section id="screen-results" class="screen"></section>
+    <section id="screen-analytics" class="screen"></section>
+    <section id="screen-mistakes" class="screen"></section>
+    <section id="screen-difficulty" class="screen">
+       <div class="full-centered">
+          <h2 class="font-eczar" style="font-size:2rem; margin-bottom:20px; color:var(--primary)">चुनौती चुनें</h2>
+          <div class="difficulty-stack" id="diff-stack">
+             <div class="diff-card" onclick="Logic.startGame('easy')"><span>😊</span><div><b>आसान</b><br><small>10 सेकंड/प्रश्न</small></div></div>
+             <div class="diff-card" onclick="Logic.startGame('hard')"><span>⚡</span><div><b>तेज़</b><br><small>5 सेकंड/प्रश्न</small></div></div>
+             <div class="diff-card" onclick="Logic.startGame('veryhard')"><span>🔥</span><div><b>महारथी</b><br><small>3 सेकंड/प्रश्न</small></div></div>
+          </div>
+          <button class="btn-3d btn-primary" style="margin-top:30px; width:100px; padding:10px" onclick="UI.showScreen('screen-dashboard')">←</button>
+       </div>
+    </section>
+
+    <section id="screen-certificate" class="screen">
+      <div class="header-thin" style="position: sticky; top:0; background:var(--bg-soft); z-index:100">
+        <button class="btn-back" onclick="UI.showScreen('screen-dashboard')">←</button>
+        <h2 class="font-eczar">ई-प्रमाण पत्र</h2>
+      </div>
+      <div class="scroll-v p-20" style="display:flex; flex-direction:column; align-items:center;">
+        <div id="certificate-capture" class="certificate-wrap">
+          <div class="cert-content">
+            <h1 class="cert-academy font-eczar">युद्धभ्यास IAS एकेडमी</h1>
+            <p style="font-size:0.8rem; font-weight:800; color:var(--gold); letter-spacing:2px">EXCELLENCE CERTIFICATE</p>
+            <div style="width:100px; height:2px; background:var(--gold); margin:15px auto"></div>
+            <p class="font-eczar" style="font-size:1rem; margin:10px 0">यह प्रमाणित किया जाता है कि</p>
+            <h2 class="cert-user-name" id="cert-name">...</h2>
+            <p class="font-eczar" style="font-size:1rem; margin:10px 0">ने "गणित गुरु v2.0" में सफलता प्राप्त की है।</p>
+            <div style="background:#fdfaf0; padding:15px; border-radius:15px; margin:15px 0; font-weight:800; font-size:0.9rem">
+               <span id="cert-details">Tables: Level 10</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; border-top:1px solid #eee; padding-top:15px; margin-top:20px">
+               <div style="text-align:left; font-size:0.7rem; font-weight:700">समय: <br><b id="cert-time" style="font-size:1.1rem; color:var(--text)">...</b></div>
+               <div id="cert-barcode" class="barcode-box"></div>
+            </div>
+            <p id="cert-date" style="font-size:0.6rem; color:#999; margin-top:10px">...</p>
+          </div>
+        </div>
+        <button class="btn-3d btn-gold" style="margin-top:20px; width:90%;" onclick="Logic.downloadCertificate()">सर्टिफिकेट डाउनलोड करें 📥</button>
+      </div>
+    </section>
+  </div>
+  <script src="engine.js"></script>
+</body>
+</html>
